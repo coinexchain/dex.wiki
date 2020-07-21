@@ -1,10 +1,12 @@
-## Compile
+## Build
 
 [Compile from source code](https://github.com/coinexchain/dex/wiki/Compile)
 
-## Deploy without trade-server
+## Deploy 
 
-[AtlantisHardForkGuide-Deploy](https://github.com/coinexchain/dex/wiki/AtlantisHardForkGuide)
+[Deploy node without trade-server function](https://github.com/coinexchain/dex/wiki/AtlantisHardForkGuide)
+
+[Deploy node with trade-server function](https://github.com/coinexchain/dex/wiki/Deploy-with-trade-server-function)
 
 ## Docs manual
 
