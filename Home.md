@@ -1,5 +1,7 @@
-## Quick start
+## Compile
+
+
 
 ## Deploy without trade-server
 
-[AtlantisHardForkGuide](https://github.com/coinexchain/dex/wiki/AtlantisHardForkGuide)
+[AtlantisHardForkGuide-Deploy](https://github.com/coinexchain/dex/wiki/AtlantisHardForkGuide)
