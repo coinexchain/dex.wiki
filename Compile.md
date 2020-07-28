@@ -19,6 +19,7 @@ make tools install
 ``` 
 
 Cross-platform compilation: `make tools install build-linux`
+Testnet binary compilation: `IS_TESTNET=true make tools install`
 
 ### Compile with c-libsecp256k1
 
@@ -50,6 +51,7 @@ cd dex
 make tools install BUILD_TAGS=libsecp256k1
 ```
 Cross-platform compilation: `make tools install build-linux BUILD_TAGS=libsecp256k1`
+Testnet binary compilation: `IS_TESTNET=true make tools install BUILD_TAGS=libsecp256k1`
 
 - `cetd` and `cetcli` will be install in your GOPATH.
 - `cetd` is the CoinEx Chain full node daemon. 
