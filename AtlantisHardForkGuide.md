@@ -18,7 +18,8 @@ This article introduces the whole hard fork flow. You can find some linux comman
 ```bash
 git clone https://github.com/facebook/rocksdb.git && cd rocksdb
 git checkout v6.6.4
-make static_lib && sudo make install
+mkdir build && cd build && cmake .. && make -j2
+sudo make install
 ```
 
 
@@ -34,9 +35,9 @@ First define some environmenal variables:
 >  export PUBLIC_IP=~~123.36.28.137~~ <br/>
 >  export RUN_DIR=~~/path/to/work-dir~~ <br/>
 
-* use following testnet parameter, when deploy for mainnet:
+* use following testnet parameter, when deploy for testnet:
 
->  export ARTIFACTS_URL=https://github.com/coinexchain/dex/releases/download/v0.2.17/linux_x86_64.tar.gz <br/>
+>  export ARTIFACTS_URL=https://github.com/coinexchain/dex/releases/download/v0.2.17/linux_x86_64_testnet.tar.gz <br/>
 >  export PUBLIC_IP=~~123.36.28.137~~ <br/>
 >  export RUN_DIR=~~/path/to/work-dir~~ <br/>
 
