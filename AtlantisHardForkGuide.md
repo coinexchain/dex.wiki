@@ -43,10 +43,18 @@ First define some environmenal variables:
 
 Please not the above `PUBLIC_IP` and `RUN_DIR` have example values, which may not be suitable for your case, so you must change them according to your needs.
 
-Then you can download the files:
+Then you can download the files in mainnet:
+
 ```bash
 mkdir ${RUN_DIR} && cd ${RUN_DIR}
 wget ${ARTIFACTS_URL} && tar -zxvf linux_x86_64.tar.gz 
+```
+
+Or you can download the files in testnet:
+
+```bash
+mkdir ${RUN_DIR} && cd ${RUN_DIR}
+wget ${ARTIFACTS_URL} && tar -zxvf linux_x86_64_testnet.tar.gz 
 ```
 
 #### 3.2. Make new data directory
