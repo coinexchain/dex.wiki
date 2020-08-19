@@ -143,13 +143,13 @@ Prepare command to export consensus pubkey of node, for further use
 
 7. Send CreateValidator tx to become a validator
 
-  7.1 Prepare to send the CreateValidator transaction
+   7.1 Prepare to send the CreateValidator transaction
   
-  > [ "${VALIDATOR_CONSENSUS_PUBKEY}" != "" ] && echo "OK" || echo "ERROR"<br>
+   > [ "${VALIDATOR_CONSENSUS_PUBKEY}" != "" ] && echo "OK" || echo "ERROR"<br>
  
-  7.2 Send transaction
+   7.2 Send transaction
   
-  > ./cetcli tx staking create-validator \\\
+   > ./cetcli tx staking create-validator \\\
     --amount=100000000000000cet \\\
     --pubkey=${VALIDATOR_CONSENSUS_PUBKEY} \\\
     --moniker=${VALIDATOR_MONIKER} \\\
@@ -240,62 +240,62 @@ Prepare command to export consensus pubkey of node, for further use
 
 8. Query Validator Status
 
-<details>
-<summary>Query Validator status:</summary>
+   <details>
+   <summary>Query Validator status:</summary>
 
-- Check your validator status in [CoinEx DEX Chain Explorer](https://explorer.coinex.org/validators)
+   - Check your validator status in [CoinEx DEX Chain Explorer](https://explorer.coinex.org/validators)
     
-- testnet explorer [link](https://github.com/coinexchain/testnets)
+   - testnet explorer [link](https://github.com/coinexchain/testnets)
     
-- Get your validator operator address
-    > ./cetcli keys show ${KEY_NAME} --bech val
-    ```
-    NAME:	TYPE:	ADDRESS:					
-    fullnode_user1	local	coinexvaloper1kg3e5p2rc2ejppwts6qwzrcgndvgeyztudujdz	
+   - Get your validator operator address
+      > ./cetcli keys show ${KEY_NAME} --bech val
+      ```
+      NAME:	TYPE:	ADDRESS:					
+      fullnode_user1	local	coinexvaloper1kg3e5p2rc2ejppwts6qwzrcgndvgeyztudujdz	
 
-    #coinexvaloper1kg3e5p2rc2ejppwts6qwzrcgndvgeyztudujdz is your validator operator address
-    ```
+      #coinexvaloper1kg3e5p2rc2ejppwts6qwzrcgndvgeyztudujdz is your validator operator address
+      ```
 
-- Query all validators
-    > ./cetcli q staking validators --chain-id=${CHAIN_ID}
-    ```
-    Validator
-    Operator Address:           coinexvaloper1kg3e5p2rc2ejppwts6qwzrcgndvgeyztudujdz
-    Validator Consensus Pubkey: coinexvalconspub1zcjduepqagvj8plupgura2vt08xlm3tpur5u0vw89cw8ut9j8a55xq2jetgswccuwt
-    Jailed:                     false
-    Status:                     Bonded
-    Tokens:                     100000000000000
-    Delegator Shares:           100000000000000.000000000000000000
-    Description:                {fullnode1   }
-    Unbonding Height:           0
-    Unbonding Completion Time:  1970-01-01 00:00:00 +0000 UTC
-    Minimum Self Delegation:    100000000000000
-    Commission:                 rate: 0.050000000000000000, maxRate: 0.200000000000000000, maxChangeRate: 0.010000000000000000, updateTime: 2019-06-23 
+   - Query all validators
+      > ./cetcli q staking validators --chain-id=${CHAIN_ID}
+      ```
+      Validator
+      Operator Address:           coinexvaloper1kg3e5p2rc2ejppwts6qwzrcgndvgeyztudujdz
+      Validator Consensus Pubkey: coinexvalconspub1zcjduepqagvj8plupgura2vt08xlm3tpur5u0vw89cw8ut9j8a55xq2jetgswccuwt
+      Jailed:                     false
+      Status:                     Bonded
+      Tokens:                     100000000000000
+      Delegator Shares:           100000000000000.000000000000000000
+      Description:                {fullnode1   }
+      Unbonding Height:           0
+      Unbonding Completion Time:  1970-01-01 00:00:00 +0000 UTC
+      Minimum Self Delegation:    100000000000000
+      Commission:                 rate: 0.050000000000000000, maxRate: 0.200000000000000000, maxChangeRate: 0.010000000000000000, updateTime: 2019-06-23 
 
-    ...
-    ```
-- It is recommended to complete the following two item verification for node<br>
-    `NOTES: Need to execute on your server and after your server is synced up`<br>
-    ` your node is synced up when result of command "{RUN_DIR}/cetcli status" contains "catching_up":false `
-    - CHECK 1 : Do I in validator set?<br>
-    > ./cetcli q tendermint-validator-set --chain-id=${CHAIN_ID} | grep $(./cetd tendermint show-validator --home=${RUN_DIR}/.cetd ) && echo "in validator set" || echo "not in validator set"
+      ...
+      ```
+   - It is recommended to complete the following two item verification for node<br>
+     `NOTES: Need to execute on your server and after your server is synced up`<br>
+     ` your node is synced up when result of command "{RUN_DIR}/cetcli status" contains "catching_up":false `
+     - CHECK 1 : Do I in validator set?<br>
+     > ./cetcli q tendermint-validator-set --chain-id=${CHAIN_ID} | grep $(./cetd tendermint show-validator --home=${RUN_DIR}/.cetd ) && echo "in validator set" || echo "not in validator set"
 
-    if shows "in validator set", then your node is validator now. 
-    - CHECK 2 : Do I participates in the consensus?<br>
-    > ./cetcli q block --chain-id=${CHAIN_ID}  | grep $(grep address ${RUN_DIR}/.cetd/config/priv_validator_key.json | grep -o "\: .*" | grep -o '[0-9a-zA-Z]\{40\}') && echo "participates in the consensus" || echo "not participates in the consensus"
+     if shows "in validator set", then your node is validator now. 
+     - CHECK 2 : Do I participates in the consensus?<br>
+     > ./cetcli q block --chain-id=${CHAIN_ID}  | grep $(grep address ${RUN_DIR}/.cetd/config/priv_validator_key.json | grep -o "\: .*" | grep -o '[0-9a-zA-Z]\{40\}') && echo "participates in the consensus" || echo "not participates in the consensus"
 
-    if shows "participates in the consensus", then your node is participates in the consensus now. 
-- How to unjail my validator?
-	```
-	cetcli tx slashing unjail --from ${KEY_NAME} --chain-id=${CHAIN_ID} --gas=100000 --fees=2000000cet
-	```
+     if shows "participates in the consensus", then your node is participates in the consensus now. 
+   - How to unjail my validator?
+  	 ```
+	 cetcli tx slashing unjail --from ${KEY_NAME} --chain-id=${CHAIN_ID} --gas=100000 --fees=2000000cet
+	 ```
     - CHECK 3: Check on [BlockChain Explorer](https://explorer.coinex.org/validators) 
     	- check that the "Uptime (Last 100 Blocks)" field is increase and up to 100% (normal).
 	
     	![example_identity](https://github.com/coinexchain/devops/raw/master/images/explorer_validator.png)
 	
-  ---
-    <br>
+    ---
+   <br>
     </details> 
 
 <br>
