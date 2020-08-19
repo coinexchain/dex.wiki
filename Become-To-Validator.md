@@ -31,13 +31,14 @@ Prepare command to export consensus pubkey of node, for further use
 
 1. Switch to your personal computer before following steps (assume also use `Ubuntu 18.04`).
 
- - Repeat actions in `1.3`
 
-    - export validator ip, so that we can send `Create Validator` tx to it
+
+    - export validator node ip, so that we can send `Create Validator` tx to it
         > #export Node Name, e.g.: MyAwesomeNode. (please keep the ' marks) <br>
         > export VALIDATOR_MONIKER=~~'`<your_moniker_name>`'~~<br>
         > #export Node's public IP <br>
         > export VALIDATOR_PUBLIC_IP=~~`<validator_public_ip>`~~<br>
+        > export CHAIN_ID=~~chain-id~~
 
     - Check exported variables:
         > [ "${VALIDATOR_PUBLIC_IP}" != "" ] && echo "OK" || echo "ERROR"<br>
@@ -47,7 +48,10 @@ Prepare command to export consensus pubkey of node, for further use
 
 2. Download `cetcli` and connect to node in cloud.
 
-    > curl ${CETCLI_URL} > cetcli<br>
+    Follow the [step](https://github.com/coinexchain/dex/wiki/Deploy-Node#31-download-the-binary-file-of-the-new-chain) to download `cetcli`
+
+    Setup the connection with validator node.
+
     > chmod a+x ./cetcli<br>
     > ./cetcli config node ${VALIDATOR_PUBLIC_IP}:26657<br>
     > \# check connection<br>
